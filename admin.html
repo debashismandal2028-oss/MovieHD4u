@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - MovieHD4u</title>
+    <meta name="description" content="MovieHD4u Admin Panel - Manage your movie collection">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-particles" id="loginParticles"></div>
+        <div class="login-card">
+            <div class="login-logo">
+                <span class="logo-movie">Movie</span><span class="logo-hd">HD4u</span>
+            </div>
+            <h2 class="login-title">Admin Panel</h2>
+            <p class="login-subtitle">Sign in to manage your movies</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        Username
+                    </label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        Password
+                    </label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <div class="login-error" id="loginError"></div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" x2="3" y1="12" y2="12" />
+                    </svg>
+                    Sign In
+                </button>
+            </form>
+            <p class="login-hint">Default: Devbhai2363 / Devbhai2363#</p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+        <!-- Admin Navbar -->
+        <nav class="navbar admin-nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <span class="logo-movie">Movie</span><span class="logo-hd">HD4u</span>
+                </a>
+                <div class="admin-nav-links">
+                    <a href="index.html" class="nav-link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                        View Site
+                    </a>
+                    <button class="btn btn-secondary btn-sm" id="logoutBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" x2="9" y1="12" y2="12" />
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="admin-main">
+            <div class="container">
+                <!-- Stats Bar -->
+                <div class="stats-bar" id="statsBar">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="m22 8-6 4 6 4V8Z" />
+                                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalMovies">0</span>
+                            <span class="stat-label">Total Movies</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect width="7" height="7" x="3" y="3" rx="1" />
+                                <rect width="7" height="7" x="14" y="3" rx="1" />
+                                <rect width="7" height="7" x="3" y="14" rx="1" />
+                                <rect width="7" height="7" x="14" y="14" rx="1" />
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalCategories">0</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 2v20M2 12h20" />
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="recentCount">0</span>
+                            <span class="stat-label">Added This Week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" x2="12" y1="3" y2="15" />
+                            </svg>
+                            Upload New Movie
+                        </h2>
+                        <button class="btn btn-primary btn-sm" id="toggleFormBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            Add Movie
+                        </button>
+                    </div>
+
+                    <div class="upload-form-wrapper" id="uploadFormWrapper">
+                        <form class="upload-form" id="uploadForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="movieTitle">Movie Title *</label>
+                                    <input type="text" id="movieTitle" placeholder="Enter movie title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="movieYear">Year *</label>
+                                    <input type="number" id="movieYear" placeholder="2026" min="1900" max="2030"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="movieCategory">Category *</label>
+                                    <select id="movieCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Action">Action</option>
+                                        <option value="Comedy">Comedy</option>
+                                        <option value="Drama">Drama</option>
+                                        <option value="Horror">Horror</option>
+                                        <option value="Sci-Fi">Sci-Fi</option>
+                                        <option value="Thriller">Thriller</option>
+                                        <option value="Romance">Romance</option>
+                                        <option value="Animation">Animation</option>
+                                        <option value="Documentary">Documentary</option>
+                                        <option value="Adventure">Adventure</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="movieQuality">Quality</label>
+                                    <select id="movieQuality">
+                                        <option value="HD">HD</option>
+                                        <option value="Full HD">Full HD</option>
+                                        <option value="4K">4K</option>
+                                        <option value="CAM">CAM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="movieRating">Rating (1-10)</label>
+                                    <input type="number" id="movieRating" placeholder="8.5" min="0" max="10" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="movieDuration">Duration</label>
+                                    <input type="text" id="movieDuration" placeholder="2h 15m">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="movieDescription">Description *</label>
+                                <textarea id="movieDescription" rows="4" placeholder="Enter movie description..."
+                                    required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="moviePoster">Poster Image URL *</label>
+                                <input type="url" id="moviePoster" placeholder="https://example.com/poster.jpg"
+                                    required>
+                                <small>Paste a direct URL to the movie poster image</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="movieVideo">Video / Embed URL</label>
+                                <input type="url" id="movieVideo" placeholder="https://example.com/video.mp4">
+                                <small>Direct link to the movie video or embed URL</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="movieDownload">Download URL</label>
+                                <input type="url" id="movieDownload" placeholder="https://example.com/download">
+                                <small>Direct download link for the movie</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" x2="12" y1="3" y2="15" />
+                                    </svg>
+                                    Upload Movie
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Movie Management -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="m22 8-6 4 6 4V8Z" />
+                                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                            </svg>
+                            Manage Movies
+                        </h2>
+                        <div class="admin-search">
+                            <input type="text" placeholder="Search movies..." id="adminSearch">
+                        </div>
+                    </div>
+                    <div class="movies-table-wrapper">
+                        <table class="movies-table" id="moviesTable">
+                            <thead>
+                                <tr>
+                                    <th>Poster</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Year</th>
+                                    <th>Quality</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="moviesTableBody">
+                            </tbody>
+                        </table>
+                        <div class="empty-admin" id="emptyAdmin">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1">
+                                <path d="m22 8-6 4 6 4V8Z" />
+                                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                            </svg>
+                            <p>No movies uploaded yet. Click "Add Movie" to get started!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

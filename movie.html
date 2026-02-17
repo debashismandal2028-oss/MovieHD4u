@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - MovieHD4u</title>
+    <meta name="description" content="Watch movies in HD quality on MovieHD4u">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/movie.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-movie">Movie</span><span class="logo-hd">HD4u</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#latest" class="nav-link">Latest</a>
+                <a href="index.html#categories" class="nav-link">Categories</a>
+                <a href="admin.html" class="nav-link nav-admin">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    Admin
+                </a>
+            </div>
+            <div class="nav-right">
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Movie Detail -->
+    <main class="movie-detail" id="movieDetail">
+        <div class="movie-backdrop" id="movieBackdrop"></div>
+        <div class="movie-backdrop-overlay"></div>
+
+        <div class="container">
+            <!-- Player Section -->
+            <div class="player-section" id="playerSection">
+                <div class="player-wrapper" id="playerWrapper">
+                    <div class="player-placeholder" id="playerPlaceholder">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="currentColor" opacity="0.8">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        <p>Click to Play</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movie Info -->
+            <div class="movie-info-section">
+                <div class="movie-info-left">
+                    <div class="movie-poster-wrapper" id="moviePoster">
+                        <img src="" alt="" id="posterImg">
+                    </div>
+                </div>
+                <div class="movie-info-right">
+                    <h1 class="movie-title" id="movieTitle">Loading...</h1>
+                    <div class="movie-meta" id="movieMeta"></div>
+                    <div class="movie-tags" id="movieTags"></div>
+                    <div class="movie-description">
+                        <h3>Description</h3>
+                        <p id="movieDesc">Loading description...</p>
+                    </div>
+                    <div class="movie-download" id="movieDownload">
+                        <a href="#" class="btn btn-primary btn-download" id="downloadBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" x2="12" y1="15" y2="3" />
+                            </svg>
+                            Download Movie
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Movies -->
+            <div class="related-section">
+                <h2 class="section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m22 8-6 4 6 4V8Z" />
+                        <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                    </svg>
+                    Related Movies
+                </h2>
+                <div class="movies-grid" id="relatedGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 MovieHD4u. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/movie.js"></script>
+</body>
+
+</html>
